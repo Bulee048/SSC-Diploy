@@ -1,0 +1,460 @@
+/* ═══════════════════════════════════════════════════════
+   GROUPS PAGE — Refined Branding Styles
+   Tokens mapped to SCC Website Global Identity
+═══════════════════════════════════════════════════════ */
+
+/* Dark Mode Tokens — aligned with Dashboard.css --ds-* */
+.groups-container,
+.grp-workspace,
+.group-detail-container,
+.grp-root {
+    --abyss: var(--ds-page-bg, #0b0f13);
+    --abyss-mid: #121820;
+    --surface-1: var(--ds-surface, #161b22);
+    --surface-2: #1c2128;
+    --surface-3: #252b33;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-lit: rgba(148, 163, 184, 0.22);
+    --border-hot: var(--ds-accent, #2ecc71);
+    --bio: var(--ds-accent, #2ecc71);
+    --bio-dim: rgba(46, 204, 113, 0.12);
+    --bio-glow: rgba(46, 204, 113, 0.22);
+    --bio-line: rgba(46, 204, 113, 0.38);
+    --cyan: #5eead4;
+    --cyan-dim: rgba(94, 234, 212, 0.1);
+    --cyan-glow: rgba(94, 234, 212, 0.15);
+    --text: #ffffff;
+    --text-mid: #cbd5e1;
+    --text-dim: #94a3b8;
+    /* Forms on dark group surfaces — avoid accent green for primary labels */
+    --form-label-fg: #f8fafc;
+    --form-hint-fg: #94a3b8;
+    --form-optional-fg: #cbd5e1;
+    --r-sm: 0.5rem;
+    --r-md: 0.75rem;
+    --r-lg: 1rem;
+    --r-xl: 1.125rem;
+    --font-display: var(--font-body, 'Inter', sans-serif);
+
+    background: var(--abyss) !important;
+    color: var(--text) !important;
+    min-height: 100vh;
+}
+
+/* Light Mode Tokens */
+html[data-theme="light"] .groups-container,
+html[data-theme="light"] .grp-workspace,
+html[data-theme="light"] .group-detail-container,
+html[data-theme="light"] .grp-root {
+    --abyss: #f4f7fb;
+    --abyss-mid: #eaf0f8;
+    --surface-1: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #e2e8f0;
+    --border-lit: #cbd5e1;
+    --border-hot: #15803d;
+    --bio: #15803d;
+    --bio-dim: rgba(21, 128, 61, 0.1);
+    --bio-glow: rgba(21, 128, 61, 0.15);
+    --bio-line: rgba(21, 128, 61, 0.28);
+    --cyan: #0d9488;
+    --cyan-dim: rgba(13, 148, 136, 0.1);
+    --cyan-glow: rgba(13, 148, 136, 0.15);
+    --text: #0f172a;
+    --text-mid: #334155;
+    --text-dim: #64748b;
+    --form-label-fg: #0f172a;
+    --form-hint-fg: #64748b;
+    --form-optional-fg: #64748b;
+
+    background: var(--abyss) !important;
+    color: var(--text) !important;
+}
+
+/* Remove gradient top accent on cards for cleaner look on light mode */
+html[data-theme="light"] .grp-card__accent,
+html[data-theme="light"] .gc-accent {
+    opacity: 0.3;
+}
+
+/* ── Filter Bar ─────────────────────────────────────── */
+.grp-filter-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.grp-search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.grp-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    pointer-events: none;
+}
+
+.grp-search-input {
+    width: 100%;
+    padding: 9px 14px 9px 38px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.grp-search-input::placeholder {
+    color: var(--text-dim);
+}
+
+.grp-search-input:focus {
+    border-color: var(--bio);
+    background: var(--surface-2);
+    box-shadow: 0 0 0 2px var(--bio-dim);
+}
+
+.grp-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.grp-filter-btn:hover {
+    border-color: var(--border-lit);
+    background: var(--surface-2);
+    color: var(--bio);
+}
+
+.grp-filter-btn--active {
+    background: var(--bio-dim);
+    border-color: var(--bio-line);
+    color: var(--bio);
+}
+
+.grp-filter-btn--create {
+    background: var(--bio-dim);
+    border-color: var(--bio-line);
+    color: var(--bio);
+}
+
+.grp-filter-btn--create:hover {
+    background: var(--bio-glow);
+    border-color: var(--bio);
+    box-shadow: 0 8px 18px -8px var(--bio-glow);
+    color: var(--bio);
+}
+
+/* ── Section Head ───────────────────────────────────── */
+.grp-section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+/* ── Group Grid ─────────────────────────────────────── */
+.grp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .grp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Group Card ─────────────────────────────────────── */
+.grp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+
+.grp-card:hover {
+    border-color: var(--border-lit);
+    background: var(--surface-2);
+    box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--bio-line);
+}
+
+/* Top accent gradient line */
+.grp-card__accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--bio), var(--cyan));
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.grp-card:hover .grp-card__accent {
+    opacity: 1;
+}
+
+/* Card head */
+.grp-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-top: 4px;
+}
+
+.grp-card__icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, var(--bio), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px -4px var(--bio-glow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.grp-card:hover .grp-card__icon-wrap {
+    box-shadow: 0 6px 16px -4px var(--bio-line);
+}
+
+.grp-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 3px;
+    border: 1px solid;
+}
+
+.grp-card__badge--public {
+    color: var(--bio);
+    background: var(--bio-dim);
+    border-color: var(--bio-line);
+}
+
+.grp-card__badge--private {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.25);
+}
+
+/* Title */
+.grp-card__title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+}
+
+/* Meta row */
+.grp-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.grp-card__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: 0.01em;
+}
+
+/* Description */
+.grp-card__desc {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    font-weight: 500;
+    flex: 1;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: 0.01em;
+}
+
+/* Tags */
+.grp-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.grp-card__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-dim);
+    letter-spacing: 0.01em;
+}
+
+/* Footer */
+.grp-card__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: auto;
+}
+
+/* Buttons */
+.grp-card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--r-sm);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+}
+
+.grp-card__btn--open {
+    background: var(--bio-dim);
+    border-color: var(--bio-line);
+    color: var(--bio);
+}
+
+.grp-card__btn--open:hover {
+    background: var(--bio-dim);
+    border-color: var(--bio);
+    box-shadow: 0 6px 14px -6px var(--bio-glow);
+}
+
+.grp-card__btn--join {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text-mid);
+}
+
+.grp-card__btn--join:hover:not(:disabled) {
+    background: var(--bio-dim);
+    border-color: var(--bio-line);
+    color: var(--bio);
+}
+
+.grp-card__btn--join:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.grp-card__locked {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+}
+
+.grp-card__member-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bio);
+    letter-spacing: 0.02em;
+}
+
+/* ── Empty State ────────────────────────────────────── */
+.grp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5rem 2rem;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    gap: 12px;
+}
+
+.grp-empty__icon {
+    color: rgba(148, 163, 184, 0.25);
+    margin-bottom: 8px;
+}
+
+.grp-empty__title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+}
+
+.grp-empty__sub {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 400px;
+    margin-bottom: 12px;
+}
+
+/* ── db-shortcuts override for groups page ─────────── */
+.db-shortcuts .db-shortcut-btn {
+    font-size: 13px;
+}

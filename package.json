@@ -1,0 +1,23 @@
+{
+  "name": "scc-monorepo",
+  "version": "1.0.0",
+  "description": "Smart Campus Companion - Monorepo",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "seed:api": "npm run seed:api --prefix backend",
+    "seed:groups": "npm run seed:groups --prefix backend"
+  },
+  "dependencies": {
+    "@google-cloud/vision": "^5.3.5",
+    "react-hot-toast": "^2.6.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
